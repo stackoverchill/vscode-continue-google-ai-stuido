@@ -1,0 +1,29 @@
+Build a single-page to-do web app in one self-contained HTML file (inline CSS and JS, no external dependencies except Google Fonts via CDN).
+Visual design:
+
+Use a near-black background (#0F0F0F) with an off-white primary text (#EDEDED). The accent color is a warm amber (#F5A623) used sparingly — only on active states, checkmarks, and the add button hover. No gradients. No rounded corners anywhere except the input field (4px max). The signature element is a thin amber left-border that slides in on each task as it appears, giving the list a subtle editorial feel. Use "DM Mono" from Google Fonts for everything — monospace reinforces the utilitarian, terminal-like aesthetic. Set headings in weight 500, body/tasks in weight 400.
+Layout:
+
+Centered single column, max-width 560px, vertically padded with generous whitespace. The page title ("tasks.") sits top-left in the column, lowercase, 13px uppercase letter-spacing, amber color. Below it a single text input with a placeholder "add a task..." and an inline "+" button to submit. Below that, three filter tabs: All / Active / Done — plain text, no borders, just an underline on active. The task list renders below.
+Task behavior:
+
+Add tasks by pressing Enter or clicking "+". Empty submissions are ignored.
+Each task has a checkbox (custom-styled: a square outline that fills amber when checked), the task text, and a delete "×" on hover only.
+Completed tasks show the text with a strikethrough in a muted gray (#555), not hidden.
+Tasks persist to localStorage so a page refresh doesn't lose them.
+Filter tabs filter in place without page reload.
+When the list is empty (for the current filter), show a one-line hint in muted gray, e.g. "nothing here yet." — no illustrations, no emoji.
+
+Micro-interactions:
+
+New tasks slide in from the left (CSS transition, 200ms ease-out). Respect prefers-reduced-motion and skip the animation if set.
+Checkbox toggle fades the text to muted gray (150ms).
+Delete × fades out the row before removing it from the DOM (150ms).
+No other animation.
+
+Accessibility & quality floor:
+
+Visible keyboard focus rings (amber outline, 2px offset). Semantic HTML: <ul> for the list, <li> per task, <label> wrapping each checkbox. ARIA label on the add button. Works without a mouse.
+No frameworks, no build step. Pure vanilla HTML/CSS/JS in one file, under ~300 lines total. No external JS libraries.
+
+Create the HTML file in the current directory
